@@ -1,5 +1,5 @@
-// Zero-dependency static server for SKYBOUND (Node 22+).
-// Serves game/index.html (and repo files) so the entry can be played offline.
+// SKYBOUND flight game: zero-dependency static server (Node 22+).
+// Serves game/index.html so the entry plays offline, keyboard and touch.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -14,7 +14,7 @@ const types: Record<string, string> = {
   ".png": "image/png",
   ".md": "text/plain; charset=utf-8",
 };
-const port = Number(process.env.PORT || 3000);
+const port = Number(process.env.PORT ?? 3000);
 
 createServer(async (req, res) => {
   try {
